@@ -1,4 +1,4 @@
-package com.wrk.pcap.capturing_packet_service;
+package com.wrk.pcap.capturing.packet.service;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
