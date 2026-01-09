@@ -6,9 +6,6 @@ import com.wrk.pcap.capturing.packet.service.dataBuilder.request.PacketCreateDat
 import com.wrk.pcap.capturing.packet.service.models.PacketStat;
 import com.wrk.pcap.capturing.packet.service.repository.PacketRepository;
 import com.wrk.pcap.capturing.packet.service.repository.PacketStatRepository;
-import com.wrk.pcap.shared.core.exception.ErrorHandlingController;
-import com.wrk.pcap.shared.core.exception.PcapException;
-import com.wrk.pcap.shared.core.exception.exceptionBuilder.ExceptionBuilder;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

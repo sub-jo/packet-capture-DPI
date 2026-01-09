@@ -5,6 +5,8 @@ import com.wrk.pcap.capturing.packet.service.models.PacketStat;
 import com.wrk.pcap.capturing.packet.service.repository.PacketStatRepository;
 import com.wrk.pcap.capturing.packet.service.utils.PatchUtil;
 import com.wrk.pcap.shared.core.data.FindAllAttributesObject;
+import com.wrk.pcap.shared.core.exception.ErrorCode;
+import com.wrk.pcap.shared.core.exception.ExceptionRegistry;
 import com.wrk.pcap.shared.core.util.OffsetLimitPageable;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Sort;
@@ -27,12 +29,12 @@ public class PacketServiceImpl implements PacketService {
     private final PacketRepository packetRepository;
     private final PacketRequestMapper packetRequestMapper;
     private final PacketStatRepository packetStatRepository;
-
+    private final ExceptionRegistry exceptionRegistry;
     @Override
     public Packet createPacket(PacketRequestDto packetRequest) throws IllegalArgumentException{
         log.info("Creating a new packet from request: {}", packetRequest);
         if(packetRequest.getPacketStatId()==null || !packetStatRepository.existsById(packetRequest.getPacketStatId())){
-            throw new IllegalArgumentException("Packet statistics must not be null or empty");
+            throw exceptionRegistry.create(ErrorCode.NOT_FOUND,"Packet statistics must not be null or empty");
         }
         Packet packet = packetRequestMapper.toEntity(packetRequest);
         return packetRepository.save(packet);

@@ -2,11 +2,49 @@ server:
   port: 8000
 spring:
   application.name: capturing-packet-DPI
+  servlet:
+    contextPath: /api/packetCapture
+  cloud:
+    config:
+      enabled: false
+  datasource:
+    url: jdbc:postgresql://localhost:5432/packet-dpi
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  kafka:
+    bootstrap-server: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    topics:
+      capTopic: "wk-capture"
+    streams:
+      properties:
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$LongSerde
+        default.value.serde: org.springframework.kafka.support.serializer.JsonSerde
+        spring.json.trusted.packages: "*"
+      state-dir: /tmp/kafka-streams/
 
+resilience4j:
+  retry:
+    instances:
+      sample-api:
+        maxRetryAttempts: 5
+        waitDuration: 1s
+        enableExponentialBackoff: off
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8061/eureka/
 
-  config:
-    import: optional:configserver:http://localhost:8888
-  profiles:
-    active: default
-
-
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
